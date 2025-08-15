@@ -1,0 +1,34 @@
+🚀 MBTI测评系统 - 静态版本快速开始指南
+
+📁 文件说明：
+├── nav.html           ← 🌟 推荐入口：导航页面，展示所有功能
+├── index.html         ← 首页：产品介绍和科学依据
+├── test.html          ← 测试页：93个问题的MBTI测评
+├── result.html        ← 结果页：基础结果和付费转化
+├── report.html        ← 报告页：完整的6维度分析
+├── styles.css         ← 样式文件
+├── images/            ← 图片资源文件夹
+└── README.md          ← 详细使用文档
+
+🎯 快速体验：
+1. 双击打开 nav.html 查看所有页面
+2. 或者双击 index.html 开始完整流程
+
+🌐 推荐使用方式：
+在 static-pages 文件夹中打开命令行，运行：
+python -m http.server 8000
+然后访问 http://localhost:8000
+
+✨ 特色功能：
+- 完整的93题MBTI测评流程
+- 16种性格类型详细分析
+- 专业的维度雷达图展示
+- 职业发展和关系建议
+- 完全静态化，无需服务器
+
+📧 注意事项：
+- 所有数据存储在浏览器本地
+- 支持现代浏览器（Chrome、Firefox、Safari、Edge）
+- 完全保留原Vue.js项目的用户体验
+
+更多详细信息请查看 README.md 文件

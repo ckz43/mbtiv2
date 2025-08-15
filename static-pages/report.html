@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>详细报告 - MBTI深度解析</title>
+    <meta name="description" content="获得完整的MBTI性格分析报告，包含6大专业维度的深度解析。">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="vite.svg">
+    
+    <!-- 外部库 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+    <!-- 自定义JS库 -->
+    <script src="icons.js"></script>
+    <script src="utils.js"></script>
+    <script src="animations.js"></script>
+</head>
+
+<body class="min-h-screen bg-gray-50">
+  <!-- 导航栏 -->
+    <header class="sticky top-0 z-40 bg-white backdrop-blur-sm border-b border-gray-200" style="background-color: rgba(255, 255, 255, 0.9);">
+    <nav class="container py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button 
+            class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors"
+            onclick="goBack()"
+          >
+            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+          </button>
+          <div>
+            <h1 class="font-bold text-gray-900">详细报告</h1>
+            <p id="nav-subtitle" class="text-xs text-gray-500">竞选者 (ENFP)</p>
+          </div>
+        </div>
+        
+        <div class="flex gap-2">
+                    <button class="btn-primary">
+            分享报告
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 报告内容 -->
+  <main class="container py-8">
+    <div class="max-w-4xl mx-auto space-y-8">
+      <!-- 个人信息卡片 -->
+            <div class="bg-gradient-primary text-white rounded-3xl p-8">
+        <div class="flex items-center gap-6">
+                    <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center ring-1 ring-white" style="background-color: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.3);">
+                        <img id="main-character-image" src="images/characters/enfp.png" alt="ENFP 人格图像" class="w-16 h-16 object-contain drop-shadow-xl" onerror="this.src='images/avatar-placeholder.svg'" />
+          </div>
+          <div>
+                        <h1 id="main-result-name" class="text-3xl font-bold mb-2">竞选者</h1>
+                        <p id="main-result-type" class="text-xl text-white mb-1" style="color: rgba(255, 255, 255, 0.9);">ENFP</p>
+                        <p id="main-result-subtitle" class="text-white" style="color: rgba(255, 255, 255, 0.8);">充满热情和创造力的自由灵魂</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 维度可视化 -->
+            <div class="bg-white rounded-2xl shadow-soft p-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">MBTI维度分析</h2>
+        <div class="grid sm:grid-cols-4 gap-4 mb-6">
+          <div class="bg-gray-50 rounded-xl p-4">
+            <div class="text-sm text-gray-500 mb-2">外向性 (E)</div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-primary rounded-full transition-all duration-500" style="width: 75%"></div>
+            </div>
+                        <div class="mt-2 text-sm font-semibold text-gray-700">75%</div>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-4">
+            <div class="text-sm text-gray-500 mb-2">感知性 (S)</div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-primary rounded-full transition-all duration-500" style="width: 25%"></div>
+            </div>
+                        <div class="mt-2 text-sm font-semibold text-gray-700">25%</div>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-4">
+            <div class="text-sm text-gray-500 mb-2">思考性 (T)</div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-primary rounded-full transition-all duration-500" style="width: 30%"></div>
+            </div>
+                        <div class="mt-2 text-sm font-semibold text-gray-700">30%</div>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-4">
+            <div class="text-sm text-gray-500 mb-2">判断性 (J)</div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-primary rounded-full transition-all duration-500" style="width: 40%"></div>
+                        </div>
+                        <div class="mt-2 text-sm font-semibold text-gray-700">40%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 雷达图分析 -->
+            <div class="bg-white rounded-2xl shadow-soft p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">维度雷达图</h2>
+                <div class="flex flex-col items-center">
+                    <!-- 简化的雷达图 -->
+                    <div class="w-80 h-80 relative">
+                        <svg width="320" height="320" viewBox="0 0 320 320" class="w-full h-full">
+                            <!-- 背景网格圈 -->
+                            <g transform="translate(160, 160)">
+                                <circle cx="0" cy="0" r="32" class="fill-none stroke-gray-200" stroke-width="1" />
+                                <circle cx="0" cy="0" r="64" class="fill-none stroke-gray-200" stroke-width="1" />
+                                <circle cx="0" cy="0" r="96" class="fill-none stroke-gray-200" stroke-width="1" />
+                                <circle cx="0" cy="0" r="128" class="fill-none stroke-gray-200" stroke-width="1" />
+                                <circle cx="0" cy="0" r="144" class="fill-none stroke-gray-200" stroke-width="1" />
+                                
+                                <!-- 十字轴线 -->
+                                <line x1="0" y1="0" x2="0" y2="-144" class="stroke-gray-300" stroke-width="1" />
+                                <line x1="0" y1="0" x2="144" y2="0" class="stroke-gray-300" stroke-width="1" />
+                                <line x1="0" y1="0" x2="0" y2="144" class="stroke-gray-300" stroke-width="1" />
+                                <line x1="0" y1="0" x2="-144" y2="0" class="stroke-gray-300" stroke-width="1" />
+                            </g>
+
+                            <!-- 数据多边形 -->
+                            <g transform="translate(160, 160)">
+                                <!-- ENFP数据: 外向75%, 直觉75%, 情感70%, 感知60% -->
+                                <polygon points="0,-36 43.2,0 0,57.6 -108,0" fill="url(#radarGradient)" class="opacity-70" />
+                                
+                                <!-- 顶点小圆点 -->
+                                <circle cx="0" cy="-36" r="3" class="fill-blue-500 stroke-white" stroke-width="1" />
+                                <circle cx="43.2" cy="0" r="3" class="fill-blue-500 stroke-white" stroke-width="1" />
+                                <circle cx="0" cy="57.6" r="3" class="fill-blue-500 stroke-white" stroke-width="1" />
+                                <circle cx="-108" cy="0" r="3" class="fill-blue-500 stroke-white" stroke-width="1" />
+                                
+                                <!-- 维度标签 -->
+                                <text x="0" y="-56" text-anchor="middle" dominant-baseline="middle" class="fill-gray-700 text-sm font-medium">直觉性</text>
+                                <text x="63" y="0" text-anchor="middle" dominant-baseline="middle" class="fill-gray-700 text-sm font-medium">情感性</text>
+                                <text x="0" y="77" text-anchor="middle" dominant-baseline="middle" class="fill-gray-700 text-sm font-medium">感知性</text>
+                                <text x="-128" y="0" text-anchor="middle" dominant-baseline="middle" class="fill-gray-700 text-sm font-medium">外向性</text>
+                            </g>
+
+                            <!-- 渐变定义 -->
+                            <defs>
+                                <linearGradient id="radarGradient" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#6366f1" stop-opacity="0.9" />
+                                    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.9" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-6 w-full max-w-md text-sm">
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                            <span class="text-gray-600">外向性</span>
+                            <span class="font-semibold text-gray-800">75%</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                            <span class="text-gray-600">直觉性</span>
+                            <span class="font-semibold text-gray-800">75%</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                            <span class="text-gray-600">情感性</span>
+                            <span class="font-semibold text-gray-800">70%</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                            <span class="text-gray-600">感知性</span>
+                            <span class="font-semibold text-gray-800">60%</span>
+                        </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心特质分析 -->
+            <div class="bg-white rounded-2xl shadow-soft p-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">你的性格特点</h2>
+        <p id="personality-description" class="text-gray-600 leading-relaxed text-lg mb-6">
+          你是天生的激励者和创新者，拥有感染他人的热情和无限的创造力。你善于发现可能性，连接不同的想法和人群，为世界带来积极的改变。
+        </p>
+        
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="bg-green-50 p-6 rounded-xl">
+            <h3 class="font-semibold text-green-800 mb-4 flex items-center gap-2">
+              <span class="text-xl">✨</span>
+              核心优势
+            </h3>
+            <ul id="core-strengths" class="space-y-3">
+              <li class="text-green-700 flex items-start gap-3">
+                <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                <span>创意思维与点子生成能力强</span>
+              </li>
+              <li class="text-green-700 flex items-start gap-3">
+                <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                <span>擅长激励和影响他人</span>
+              </li>
+              <li class="text-green-700 flex items-start gap-3">
+                <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                <span>快速学习和适应新环境</span>
+              </li>
+                            <li class="text-green-700 flex items-start gap-3">
+                                <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <span>优秀的人际沟通和共情能力</span>
+                            </li>
+            </ul>
+          </div>
+          <div class="bg-blue-50 p-6 rounded-xl">
+            <h3 class="font-semibold text-blue-800 mb-4 flex items-center gap-2">
+              <span class="text-xl">🎯</span>
+              典型特征
+            </h3>
+                        <ul id="personality-traits" class="space-y-3">
+              <li class="text-blue-700 flex items-start gap-3">
+                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                <span>热情洋溢，充满活力</span>
+              </li>
+              <li class="text-blue-700 flex items-start gap-3">
+                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                <span>富有想象力和创造力</span>
+              </li>
+              <li class="text-blue-700 flex items-start gap-3">
+                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                <span>善于理解他人情感</span>
+              </li>
+                            <li class="text-blue-700 flex items-start gap-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <span>喜欢探索新的可能性</span>
+                            </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+        <!-- 职业发展建议 -->
+            <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+          <div class="bg-gray-50 px-8 py-6 border-b border-gray-200">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl">💼</span>
+              <div>
+                <h2 class="text-2xl font-bold text-gray-900">职业发展建议</h2>
+                <p class="text-gray-600">发现适合的职业道路</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8">
+                    <!-- 核心内容 -->
+            <div class="mb-8">
+              <h3 class="text-xl font-bold text-gray-900 mb-4">核心特点</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                在创意、人本、快速变化的环境中表现卓越，擅长发起项目、连接资源与启发团队。适合以叙事、影响力、教育赋能为核心的岗位。
+              </p>
+              
+              <div class="grid sm:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-3">优势</h4>
+                  <ul class="space-y-2">
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">创意驱动与点子密度高</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">擅长愿景叙事与影响他人</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">学习敏捷，能快速进入新领域</span>
+                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        </div>
+                                        <span class="text-gray-700">跨界整合能力强</span>
+                                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-3">注意事项</h4>
+                  <ul class="space-y-2">
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">抗拒重复与琐碎流程</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">容易过度承诺导致资源稀释</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">执行收尾与持续跟进不足</span>
+                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                                        </div>
+                                        <span class="text-gray-700">注意力易被新鲜事物吸引</span>
+                                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+                    <!-- 实用建议 -->
+            <div class="bg-blue-50 rounded-xl p-6">
+              <h4 class="font-semibold text-blue-900 mb-3">💡 实用建议</h4>
+              <ul class="space-y-2">
+                <li class="text-blue-800 flex items-start gap-2">
+                  <span class="text-blue-500 font-bold">·</span>
+                  <span>选择高互动/高创意岗位：品牌、内容、教育、咨询、产品增长、社区运营</span>
+                </li>
+                <li class="text-blue-800 flex items-start gap-2">
+                  <span class="text-blue-500 font-bold">·</span>
+                  <span>采用OKR+时间盒管理，设定阶段性产出</span>
+                </li>
+                <li class="text-blue-800 flex items-start gap-2">
+                  <span class="text-blue-500 font-bold">·</span>
+                  <span>与"执行型/守护型"伙伴搭配分工</span>
+                </li>
+                            <li class="text-blue-800 flex items-start gap-2">
+                                <span class="text-blue-500 font-bold">·</span>
+                                <span>为重复事项建立模板化SOP</span>
+                            </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 恋爱关系分析 -->
+            <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+          <div class="bg-gray-50 px-8 py-6 border-b border-gray-200">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl">💕</span>
+              <div>
+                <h2 class="text-2xl font-bold text-gray-900">恋爱关系分析</h2>
+                <p class="text-gray-600">理解你的爱情模式</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8">
+            <div class="mb-8">
+              <h3 class="text-xl font-bold text-gray-900 mb-4">核心特点</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                追求灵魂层面的共鸣与共同成长，表达热烈真诚，期望关系具有开放、探索与边成长边支持的氛围。
+              </p>
+              
+              <div class="grid sm:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-3">优势</h4>
+                  <ul class="space-y-2">
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">自然营造浪漫与惊喜</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">高度共情与鼓励</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">愿意支持伴侣的个人梦想</span>
+                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        </div>
+                                        <span class="text-gray-700">擅长沟通愿景与未来生活图景</span>
+                                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-3">注意事项</h4>
+                  <ul class="space-y-2">
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">理想化伴侣与关系进程</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">情绪波动带来体验起伏</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      </div>
+                      <span class="text-gray-700">回避琐碎家务或具体安排</span>
+                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                                        </div>
+                                        <span class="text-gray-700">边界感松、容易分身乏术</span>
+                                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+                    <div class="bg-blue-50 rounded-xl p-6">
+                        <h4 class="font-semibold text-blue-900 mb-3">💡 实用建议</h4>
+              <ul class="space-y-2">
+                            <li class="text-blue-800 flex items-start gap-2">
+                                <span class="text-blue-500 font-bold">·</span>
+                  <span>建立"周例沟通"时间，聚焦现实议题与分工</span>
+                </li>
+                            <li class="text-blue-800 flex items-start gap-2">
+                                <span class="text-blue-500 font-bold">·</span>
+                  <span>练习非暴力沟通，表达需求不批评</span>
+                </li>
+                            <li class="text-blue-800 flex items-start gap-2">
+                                <span class="text-blue-500 font-bold">·</span>
+                  <span>保留个人探索空间，同时明确边界</span>
+                </li>
+                            <li class="text-blue-800 flex items-start gap-2">
+                                <span class="text-blue-500 font-bold">·</span>
+                                <span>在重要节点做承诺与复盘，强化安全感</span>
+                            </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+            <!-- 人际交往分析 -->
+            <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+          <div class="bg-gray-50 px-8 py-6 border-b border-gray-200">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl">🤝</span>
+              <div>
+                <h2 class="text-2xl font-bold text-gray-900">人际交往密码</h2>
+                <p class="text-gray-600">高效沟通与影响</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8">
+            <div class="mb-8">
+              <h3 class="text-xl font-bold text-gray-900 mb-4">核心特点</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                善于连接人与愿景，激发他人的潜能，在群体中往往是"破冰者"和"氛围发动机"。
+              </p>
+              
+              <div class="grid sm:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-3">优势</h4>
+                  <ul class="space-y-2">
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                      </div>
+                                        <span class="text-gray-700">快速建立信任的能力</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        </div>
+                                        <span class="text-gray-700">倾听与共情的天赋</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                      </div>
+                                        <span class="text-gray-700">激励与动员的影响力</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                      </div>
+                                        <span class="text-gray-700">促成跨部门协作的桥梁作用</span>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-3">注意事项</h4>
+                  <ul class="space-y-2">
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      </div>
+                                        <span class="text-gray-700">边界感不足</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                                        </div>
+                                        <span class="text-gray-700">易受外界情绪影响</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      </div>
+                                        <span class="text-gray-700">社交过量导致能量透支</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      </div>
+                                        <span class="text-gray-700">在冲突中容易回避细节</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+                    <div class="bg-blue-50 rounded-xl p-6">
+                        <h4 class="font-semibold text-blue-900 mb-3">💡 实用建议</h4>
+              <ul class="space-y-2">
+                            <li class="text-blue-800 flex items-start gap-2">
+                                <span class="text-blue-500 font-bold">·</span>
+                                <span>设置社交与回复的时间窗</span>
+                            </li>
+                            <li class="text-blue-800 flex items-start gap-2">
+                                <span class="text-blue-500 font-bold">·</span>
+                                <span>把"说是"改为"先评估"</span>
+                </li>
+                            <li class="text-blue-800 flex items-start gap-2">
+                                <span class="text-blue-500 font-bold">·</span>
+                                <span>对事不对人，分离事实与情绪</span>
+                </li>
+                            <li class="text-blue-800 flex items-start gap-2">
+                                <span class="text-blue-500 font-bold">·</span>
+                                <span>维护3–5个深度关系作为能量源</span>
+                </li>
+              </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 荣格八维分析 -->
+      <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+        <div class="bg-gray-50 px-8 py-6 border-b border-gray-200">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🔧</span>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">荣格八维分析</h2>
+              <p class="text-gray-600">功能视角理解你</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-8">
+          <div class="mb-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">核心特点</h3>
+            <p class="text-gray-600 leading-relaxed mb-6">
+              你的功能堆栈：Ne（主导）-Fi（辅助）-Te（第三）-Si（第四）。Ne像天线抓取外界信号并迅速生成联想；Fi是内在价值罗盘，保证行动与内心一致；Te把散落想法装配成流程与指标；Si则是经验数据库，帮助复用、稳态与复原。
+            </p>
+            
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-3">功能优势</h4>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">主导功能优势：外向直觉(Ne)创造可能性</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">辅助功能优势：内向情感(Fi)价值导向</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">第三功能：外向思考(Te)系统化组织</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">第四功能：内向感觉(Si)经验稳定</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-3">发展建议</h4>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">平衡Ne与Te：为创意设定执行框架</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">发展Si功能：建立例行和经验库</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">强化Fi-Te循环：价值观指导下的行动</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">避免Ne过载：设定探索边界</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-blue-50 rounded-xl p-6">
+            <h4 class="font-semibold text-blue-900 mb-3">💡 功能发展建议</h4>
+            <ul class="space-y-2">
+              <li class="text-blue-800 flex items-start gap-2">
+                <span class="text-blue-500 font-bold">·</span>
+                <span>Ne：用时间盒控制头脑风暴，避免无穷发散</span>
+              </li>
+              <li class="text-blue-800 flex items-start gap-2">
+                <span class="text-blue-500 font-bold">·</span>
+                <span>Fi：定期澄清核心价值观，作为决策过滤器</span>
+              </li>
+              <li class="text-blue-800 flex items-start gap-2">
+                <span class="text-blue-500 font-bold">·</span>
+                <span>Te：建立任务管理系统和结果追踪机制</span>
+              </li>
+              <li class="text-blue-800 flex items-start gap-2">
+                <span class="text-blue-500 font-bold">·</span>
+                <span>Si：保持作息规律，记录成功经验模式</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 隐藏人格分析 -->
+      <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+        <div class="bg-gray-50 px-8 py-6 border-b border-gray-200">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🌑</span>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">隐藏人格</h2>
+              <p class="text-gray-600">压力下的影子面</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-8">
+          <div class="mb-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">核心特点</h3>
+            <p class="text-gray-600 leading-relaxed mb-6">
+              当能量透支或被否定时，ENFP可能进入影子面：呈现出ISTJ式的苛责、僵化与对错二分——以规则与过去经验攻击当下的创造；也可能出现情绪抽离、冷淡与否认。这是内在的"严厉管理者"在试图恢复控制感。
+            </p>
+            
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-3">识别信号</h4>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">突然迷恋流程细节并以此否认他人</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">大量使用"应该/不应该"的评判</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">在讨论中频繁打断或情绪抽离</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">以控制取代协作，寻求绝对正确</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-3">应对策略</h4>
+                <ul class="space-y-2">
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">暂停输入，做15分钟静息或步行</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">把任务缩减为30-60分钟的原型</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">邀请可信同伴进行事实复述</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">会后复盘触发因素与替代行为</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-yellow-50 rounded-xl p-6">
+            <h4 class="font-semibold text-yellow-900 mb-3">⚡ 重要提醒</h4>
+            <p class="text-yellow-800 leading-relaxed">
+              影子面不是敌人，而是提醒我们需要边界、需要节奏、需要复盘。当你感受到内在的"严厉声音"时，这通常意味着：你需要休息，需要重新连接你的核心价值，需要把过大的目标切分为可管理的小步骤。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 名人案例 -->
+      <div class="bg-white rounded-2xl shadow-soft overflow-hidden">
+        <div class="bg-gray-50 px-8 py-6 border-b border-gray-200">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">⭐</span>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">同类型名人</h2>
+              <p class="text-gray-600">从榜样中学习成长</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-8">
+          <div class="mb-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">ENFP名人代表</h3>
+            <p class="text-gray-600 leading-relaxed mb-6">
+              这些杰出的ENFP们展示了如何将创造力、热情和影响力转化为持久的成就。他们的共同特点是：在保持创新精神的同时，学会了建立系统和团队来放大自己的影响力。
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+            <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-4">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <span class="text-2xl">🎭</span>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-1">罗宾·威廉姆斯</h4>
+                <p class="text-sm text-gray-600 mb-2">演员、喜剧演员</p>
+                <p class="text-xs text-gray-500">无限创意与深度共情的结合</p>
+              </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-green-50 to-blue-50 rounded-lg p-4">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <span class="text-2xl">🧪</span>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-1">理查德·费曼</h4>
+                <p class="text-sm text-gray-600 mb-2">物理学家</p>
+                <p class="text-xs text-gray-500">好奇心驱动的终身学习者</p>
+              </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg p-4">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <span class="text-2xl">🎬</span>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-1">昆汀·塔伦蒂诺</h4>
+                <p class="text-sm text-gray-600 mb-2">导演、编剧</p>
+                <p class="text-xs text-gray-500">独特视角与叙事创新</p>
+              </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg p-4">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-yellow-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <span class="text-2xl">🎪</span>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-1">沃尔特·迪士尼</h4>
+                <p class="text-sm text-gray-600 mb-2">企业家、创新者</p>
+                <p class="text-xs text-gray-500">梦想变现与娱乐帝国</p>
+              </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-red-50 to-pink-50 rounded-lg p-4">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-red-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <span class="text-2xl">🎵</span>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-1">约翰·列侬</h4>
+                <p class="text-sm text-gray-600 mb-2">音乐家、活动家</p>
+                <p class="text-xs text-gray-500">艺术表达与社会影响</p>
+              </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-teal-50 to-green-50 rounded-lg p-4">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-teal-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                  <span class="text-2xl">💼</span>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-1">理查德·布兰森</h4>
+                <p class="text-sm text-gray-600 mb-2">企业家</p>
+                <p class="text-xs text-gray-500">冒险精神与商业创新</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-indigo-50 rounded-xl p-6">
+            <h4 class="font-semibold text-indigo-900 mb-3">🌟 从他们身上学到什么</h4>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <p class="text-indigo-800 mb-2">
+                  <span class="font-medium">创意系统化：</span>将灵感转化为可执行的项目和产品
+                </p>
+                <p class="text-indigo-800 mb-2">
+                  <span class="font-medium">团队协作：</span>建立能支撑愿景的优秀团队
+                </p>
+              </div>
+              <div>
+                <p class="text-indigo-800 mb-2">
+                  <span class="font-medium">长期坚持：</span>在保持创新的同时维持长期投入
+                </p>
+                <p class="text-indigo-800">
+                  <span class="font-medium">影响力放大：</span>通过作品和平台影响更多人
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 总结卡片 -->
+            <div class="bg-white rounded-2xl shadow-soft p-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">🎯 个人成长总结</h2>
+        
+        <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 mb-6">
+          <h3 class="font-bold text-gray-900 mb-3">你的核心价值</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">充满热情和创造力的自由灵魂</p>
+                    <p class="text-gray-700 leading-relaxed">你是组织中的可能性放大器。把热情与叙事转化为可复制的系统，让项目持续发生；把对人的敏感与善意，转化为可验证的增长与改变。真正的成熟，是在保持灵感的同时，学会对节奏、边界与复盘负责。这样，你的影响力会随着时间持续复利。</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="bg-green-50 rounded-xl p-4">
+            <h4 class="font-semibold text-green-800 mb-2">继续发扬</h4>
+                        <ul class="space-y-1">
+              <li class="text-green-700 text-sm">✓ 创意驱动与点子密度高</li>
+              <li class="text-green-700 text-sm">✓ 擅长愿景叙事与影响他人</li>
+              <li class="text-green-700 text-sm">✓ 学习敏捷，能快速进入新领域</li>
+              <li class="text-green-700 text-sm">✓ 跨界整合能力强</li>
+            </ul>
+          </div>
+          <div class="bg-blue-50 rounded-xl p-4">
+            <h4 class="font-semibold text-blue-800 mb-2">重点改善</h4>
+                        <ul class="space-y-1">
+              <li class="text-blue-700 text-sm">→ 抗拒重复与琐碎流程</li>
+              <li class="text-blue-700 text-sm">→ 容易过度承诺导致资源稀释</li>
+              <li class="text-blue-700 text-sm">→ 执行收尾与持续跟进不足</li>
+              <li class="text-blue-700 text-sm">→ 优先级管理不稳</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部CTA -->
+            <div class="bg-gradient-primary text-white rounded-2xl p-8 text-center">
+        <h3 class="text-xl font-bold mb-4">继续你的成长之旅</h3>
+                <p class="text-white mb-6" style="color: rgba(255, 255, 255, 0.9);">定期重新测评，跟踪你的性格发展和成长进步</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-white text-blue-600 font-semibold px-6 py-3 rounded-xl hover:bg-gray-50 transition-colors" onclick="window.location.href='test.html'">
+            重新测评
+          </button>
+                    <button class="border-2 border-white text-white font-semibold px-6 py-3 rounded-xl hover:bg-white transition-colors" style="border-color: rgba(255, 255, 255, 0.3); background-color: rgba(255, 255, 255, 0.1);" onclick="shareReport()">
+            推荐给朋友
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+    <script>
+        // MBTI类型数据
+        const mbtiData = {
+            ENFP: {
+                name: '竞选者',
+                subtitle: '充满热情和创造力的自由灵魂',
+                image: 'images/characters/enfp.png',
+                description: '你是天生的激励者和创新者，拥有感染他人的热情和无限的创造力。你善于发现可能性，连接不同的想法和人群，为世界带来积极的改变。',
+                coreStrengths: [
+                    '创意思维与点子生成能力强',
+                    '擅长激励和影响他人',
+                    '快速学习和适应新环境',
+                    '优秀的人际沟通和共情能力',
+                    '善于发现机会和可能性',
+                    '天然的团队协作和连接能力'
+                ],
+                traits: [
+                    '热情洋溢，充满活力',
+                    '富有想象力和创造力',
+                    '善于理解他人情感',
+                    '喜欢探索新的可能性',
+                    '重视个人价值和意义',
+                    '灵活适应，不拘一格',
+                    '天生的激励者和鼓舞者',
+                    '善于建立人际连接和合作关系'
+                ]
+            },
+            INFJ: {
+                name: '提倡者',
+                subtitle: '洞察人心的理想主义者',
+                image: 'images/characters/infj.png',
+                description: '你是天生的洞察者和理想主义者，拥有深刻的直觉和强烈的使命感。你善于理解他人的内心世界，能够看到事物的本质和潜在可能，致力于为世界带来积极而深远的改变。',
+                coreStrengths: [
+                    '深刻的洞察力和直觉判断能力',
+                    '强烈的使命感和价值驱动力',
+                    '卓越的共情和理解他人的能力',
+                    '在复杂情况下的系统性思考'
+                ],
+                traits: [
+                    '具有深刻的内省能力，经常思考人生意义',
+                    '对他人的情感和需求异常敏感',
+                    '倾向于追求完美和理想化的目标',
+                    '在决策时会考虑长远影响和价值观'
+                ]
+            }
+            // 可以继续添加其他类型
+        };
+
+        // 状态管理
+        let currentMbtiType = 'ENFP'; // 默认类型
+
+        // 导航函数
+        function goBack() {
+            window.location.href = 'result.html';
+        }
+
+        // 更新报告内容
+        function updateReport(mbtiType) {
+            const data = mbtiData[mbtiType] || mbtiData['ENFP'];
+            
+            // 更新导航栏
+            document.getElementById('nav-subtitle').textContent = `${data.name} (${mbtiType})`;
+            
+            // 更新主要信息
+            document.getElementById('main-result-name').textContent = data.name;
+            document.getElementById('main-result-type').textContent = mbtiType;
+            document.getElementById('main-result-subtitle').textContent = data.subtitle;
+            document.getElementById('main-character-image').src = data.image;
+            document.getElementById('main-character-image').alt = `${mbtiType} 人格图像`;
+            
+            // 更新性格描述
+            document.getElementById('personality-description').textContent = data.description;
+            
+            // 更新核心优势
+            const strengthsList = document.getElementById('core-strengths');
+            strengthsList.innerHTML = '';
+            data.coreStrengths.forEach(strength => {
+                const li = document.createElement('li');
+                li.className = 'text-green-700 flex items-start gap-3';
+                li.innerHTML = `
+                    <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span>${strength}</span>
+                `;
+                strengthsList.appendChild(li);
+            });
+            
+            // 更新典型特征
+            const traitsList = document.getElementById('personality-traits');
+            traitsList.innerHTML = '';
+            data.traits.forEach(trait => {
+                const li = document.createElement('li');
+                li.className = 'text-blue-700 flex items-start gap-3';
+                li.innerHTML = `
+                    <div class="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span>${trait}</span>
+                `;
+                traitsList.appendChild(li);
+            });
+            
+            currentMbtiType = mbtiType;
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 可以从URL参数或localStorage获取测试结果
+            const urlParams = new URLSearchParams(window.location.search);
+            const mbtiType = urlParams.get('type') || localStorage.getItem('mbtiResult') || 'ENFP';
+            
+            updateReport(mbtiType);
+            
+            console.log('报告页面已加载');
+        });
+
+        // 分享报告功能
+        function shareReport() {
+            const mbtiType = Storage.get('mbti_result') || 'ENFP';
+            const data = mbtiData[mbtiType] || mbtiData['ENFP'];
+            
+            if (navigator.share) {
+                // 使用原生分享API (移动端)
+                navigator.share({
+                    title: `我的MBTI测试结果：${data.name} (${mbtiType})`,
+                    text: `我刚完成了MBTI性格测试，结果是${data.name}！${data.subtitle}`,
+                    url: window.location.origin + '/static-pages/index.html'
+                }).catch(err => console.log('分享失败:', err));
+            } else {
+                // 复制到剪贴板 (桌面端)
+                const shareText = `我刚完成了MBTI性格测试，结果是${data.name} (${mbtiType})！\n${data.subtitle}\n\n快来测试你的性格类型：${window.location.origin}/static-pages/index.html`;
+                
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(shareText).then(() => {
+                        alert('分享链接已复制到剪贴板！');
+                    }).catch(() => {
+                        fallbackCopyTextToClipboard(shareText);
+                    });
+                } else {
+                    fallbackCopyTextToClipboard(shareText);
+                }
+            }
+        }
+
+        // 备用复制功能
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    alert('分享链接已复制到剪贴板！');
+                } else {
+                    alert('复制失败，请手动复制链接');
+                }
+            } catch (err) {
+                alert('复制失败，请手动复制链接');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开始测试 - MBTI性格测评</title>
+    <meta name="description" content="93个精心设计的问题，帮助你深入了解自己的性格特点、优势潜能和成长方向。">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="vite.svg">
+    
+    <!-- 外部库 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 自定义JS库 -->
+    <script src="icons.js"></script>
+    <script src="utils.js"></script>
+    <script src="animations.js"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-soft">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-40 bg-white backdrop-blur-sm border-b border-gray-200" style="background-color: rgba(255, 255, 255, 0.9);">
+        <nav class="container py-4">
+            <div class="flex items-center gap-3">
+                <button 
+                    class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors"
+                    onclick="goBack()"
+                >
+                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                </button>
+                <div>
+                    <h1 class="font-bold text-gray-900">MBTI专业测评</h1>
+                    <p class="text-xs text-gray-500">基于荣格心理学</p>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 测试内容区域 -->
+    <main class="container py-12">
+        <div class="max-w-2xl mx-auto">
+            <!-- 测试介绍（第一步） -->
+            <div id="introduction" class="text-center">
+                <div class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-8">
+                    <img src="images/mbtilogo.png" alt="MBTI Logo" class="avatar-image" loading="lazy">
+                </div>
+                
+                <h1 class="text-4xl font-bold text-gray-900 mb-6">
+                    探索你的
+                    <span class="text-gradient">真实性格</span>
+                </h1>
+                
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    这个测评基于卡尔·荣格的心理类型理论，通过 <strong class="text-blue-600">93个精心设计的问题</strong>，
+                    帮你深入了解自己的性格特点、优势潜能和成长方向。
+                </p>
+
+                <div class="bg-white rounded-2xl p-8 shadow-soft mb-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">测评包含内容</h3>
+                    <div class="grid sm:grid-cols-2 gap-4 text-left">
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg class="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">职业发展指南</h4>
+                                <p class="text-sm text-gray-600">适合的职业方向和发展路径</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg class="w-3 h-3 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">恋爱关系攻略</h4>
+                                <p class="text-sm text-gray-600">理想伴侣类型和相处之道</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">人际交往密码</h4>
+                                <p class="text-sm text-gray-600">沟通技巧和社交策略</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <svg class="w-3 h-3 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">个人成长路径</h4>
+                                <p class="text-sm text-gray-600">性格优化和潜能开发</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center gap-4">
+                    <button 
+                        class="btn-primary text-lg px-8 py-4 group"
+                        onclick="startTest()"
+                    >
+                        <span>开始专业测评</span>
+                        <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                    <p class="text-sm text-gray-500">大约需要 5-8 分钟完成</p>
+                </div>
+            </div>
+
+            <!-- 测试问题 -->
+            <div id="question-section" class="space-y-8" style="display: none;">
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center gap-2 mb-3">
+                        <span id="category-badge" class="px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-sm font-semibold shadow-sm">基础偏好</span>
+                    </div>
+                    <div class="mx-auto max-w-xs flex items-center gap-2 justify-center">
+                        <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden shadow-inner">
+                            <div id="progress-bar" class="h-full bg-gradient-primary rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <span id="progress-text" class="text-sm text-gray-600">1/31</span>
+                    </div>
+                    <p class="text-gray-600 mt-3">请根据你的真实感受选择最符合的选项</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-soft">
+                    <h3 id="question-text" class="text-xl font-semibold text-gray-900 mb-8 leading-relaxed">
+                        在社交场合你通常很快融入并主动与他人交流
+                    </h3>
+
+                    <div class="space-y-4">
+                        <button
+                            class="option-button w-full p-6 text-left bg-gray-50 hover:bg-blue-50 border-2 border-transparent hover:border-blue-200 rounded-xl transition-all duration-300 group"
+                            onclick="selectAnswer(0)"
+                        >
+                            <div class="flex items-start gap-4">
+                                <div class="option-radio w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center flex-shrink-0 group-hover:border-blue-400 transition-colors">
+                                    <div class="radio-dot w-2 h-2 bg-white rounded-full" style="display: none;"></div>
+                                </div>
+                                <span class="text-gray-700 group-hover:text-gray-900">非常符合</span>
+                            </div>
+                        </button>
+
+                        <button
+                            class="option-button w-full p-6 text-left bg-gray-50 hover:bg-blue-50 border-2 border-transparent hover:border-blue-200 rounded-xl transition-all duration-300 group"
+                            onclick="selectAnswer(1)"
+                        >
+                            <div class="flex items-start gap-4">
+                                <div class="option-radio w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center flex-shrink-0 group-hover:border-blue-400 transition-colors">
+                                    <div class="radio-dot w-2 h-2 bg-white rounded-full" style="display: none;"></div>
+                                </div>
+                                <span class="text-gray-700 group-hover:text-gray-900">比较符合</span>
+                            </div>
+                        </button>
+
+                        <button
+                            class="option-button w-full p-6 text-left bg-gray-50 hover:bg-blue-50 border-2 border-transparent hover:border-blue-200 rounded-xl transition-all duration-300 group"
+                            onclick="selectAnswer(2)"
+                        >
+                            <div class="flex items-start gap-4">
+                                <div class="option-radio w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center flex-shrink-0 group-hover:border-blue-400 transition-colors">
+                                    <div class="radio-dot w-2 h-2 bg-white rounded-full" style="display: none;"></div>
+                                </div>
+                                <span class="text-gray-700 group-hover:text-gray-900">不太符合</span>
+                            </div>
+                        </button>
+
+                        <button
+                            class="option-button w-full p-6 text-left bg-gray-50 hover:bg-blue-50 border-2 border-transparent hover:border-blue-200 rounded-xl transition-all duration-300 group"
+                            onclick="selectAnswer(3)"
+                        >
+                            <div class="flex items-start gap-4">
+                                <div class="option-radio w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center flex-shrink-0 group-hover:border-blue-400 transition-colors">
+                                    <div class="radio-dot w-2 h-2 bg-white rounded-full" style="display: none;"></div>
+                                </div>
+                                <span class="text-gray-700 group-hover:text-gray-900">完全不符合</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button 
+                        id="prev-button"
+                        class="btn-secondary"
+                        onclick="previousQuestion()"
+                        style="display: none;"
+                    >
+                        上一题
+                    </button>
+                </div>
+            </div>
+
+            <!-- 完成页面 -->
+            <div id="completion" class="text-center" style="display: none;">
+                <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8">
+                    <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                
+                <h1 class="text-4xl font-bold text-gray-900 mb-6">测评完成！</h1>
+                <p class="text-lg text-gray-600 mb-8">正在分析你的性格类型...</p>
+                
+                <div class="flex justify-center mb-8">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+                </div>
+
+                <button class="btn-primary" onclick="goToResult()">
+                    查看结果
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 测试题目数据
+        const questions = [
+            // E-I 维度
+            "在社交场合你通常很快融入并主动与他人交流",
+            "长时间独处会让你感到精力下降",
+            "结识新朋友让你感到兴奋而非紧张",
+            "你更倾向于大声思考而不是在脑海里反复推敲",
+            "在团队讨论中，你经常率先发言",
+            "参加热闹活动后，你仍感到精力充沛",
+            "与陌生人开启对话对你来说相对自然",
+            "你更喜欢在行动中逐渐理清思路",
+            "你愿意把私人生活与更多人分享",
+            "当众表达观点让你感到自在",
+
+            // N-S 维度
+            "比起细节，你更关注整体框架和可能性",
+            "你经常从事物背后寻找模式与联系",
+            "面对问题时，你先想象理想结果再规划步骤",
+            "你更乐于探索新概念而非重复既有流程",
+            "你常用比喻或概念化的方式来表达想法",
+            "你更关心未来潜力而非当前现状",
+            "你会优先考虑创新而不是沿用成熟方法",
+            "没有明确证据时，你也愿意基于直觉做判断",
+            "你喜欢头脑风暴和发散思维的讨论方式",
+            "过多的细枝末节会让你分心",
+
+            // T-F 维度
+            "做决策时你更重视客观标准而非人际感受",
+            "你习惯从利弊分析而不是情绪反应切入",
+            "你倾向于直接、坦诚地表达观点",
+            "当规则与人情冲突时，你更倾向遵循规则",
+            "你希望事情合理且一致，即使会使人不舒服",
+            "你会把纠错与改进置于安慰他人之上",
+            "你更看重结论的逻辑严密性",
+            "在辩论中你享受理性推理的过程",
+            "你认为公平意味着按同一标准评判",
+            "你会主动指出问题而非维持表面和谐",
+
+            // J-P 维度  
+            "你喜欢把事情提早安排并按计划推进",
+            "你在开始任务前会先明确优先级与时间表",
+            "完成任务比开启新可能对你更重要",
+            "你倾向于把事情定下来而非保持开放",
+            "遇到变化时你希望尽快建立新的秩序",
+            "你更喜欢可预期的节奏少一些临时改变",
+            "你在截止日期前会留出缓冲时间",
+            "你觉得"未完成"比"做完不完美"更难受",
+            "你常用清单来管理工作与生活",
+            "你倾向于一次只专注在一个目标上"
+        ];
+
+        const options = ['非常符合', '比较符合', '不太符合', '完全不符合'];
+        const categoryNames = ['基础偏好', '认知与思维', '情境与行为'];
+        const CATEGORY_SIZE = 31;
+
+        // 状态管理
+        let currentStep = 1; // 1: 介绍, 2+: 问题
+        let currentQuestionIndex = 0;
+        let answers = [];
+        let selectedAnswer = null;
+
+        // 导航函数
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        function goToResult() {
+            // 模拟生成过程
+            setTimeout(() => {
+                window.location.href = 'generating.html';
+            }, 2000);
+        }
+
+        // 开始测试
+        function startTest() {
+            document.getElementById('introduction').style.display = 'none';
+            document.getElementById('question-section').style.display = 'block';
+            currentStep = 2;
+            showQuestion();
+        }
+
+        // 显示问题
+        function showQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                showCompletion();
+                return;
+            }
+
+            const questionText = document.getElementById('question-text');
+            const categoryBadge = document.getElementById('category-badge');
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            const prevButton = document.getElementById('prev-button');
+
+            // 更新问题内容
+            questionText.textContent = questions[currentQuestionIndex];
+
+            // 更新分类
+            const categoryIndex = Math.floor(currentQuestionIndex / CATEGORY_SIZE);
+            const categoryStep = (currentQuestionIndex % CATEGORY_SIZE) + 1;
+            const categoryProgress = Math.round((categoryStep / CATEGORY_SIZE) * 100);
+            
+            categoryBadge.textContent = categoryNames[categoryIndex] || categoryNames[categoryNames.length - 1];
+            progressBar.style.width = categoryProgress + '%';
+            progressText.textContent = categoryStep + '/' + CATEGORY_SIZE;
+
+            // 显示/隐藏上一题按钮
+            prevButton.style.display = currentQuestionIndex > 0 ? 'block' : 'none';
+
+            // 重置选项状态
+            clearSelection();
+        }
+
+        // 清除选择状态
+        function clearSelection() {
+            selectedAnswer = null;
+            const buttons = document.querySelectorAll('.option-button');
+            buttons.forEach(button => {
+                button.classList.remove('bg-blue-50', 'border-blue-300');
+                button.classList.add('bg-gray-50', 'border-transparent');
+                
+                const radio = button.querySelector('.option-radio');
+                const dot = button.querySelector('.radio-dot');
+                radio.classList.remove('border-blue-500', 'bg-blue-500');
+                radio.classList.add('border-gray-300');
+                dot.style.display = 'none';
+            });
+        }
+
+        // 选择答案
+        function selectAnswer(answerIndex) {
+            selectedAnswer = answerIndex;
+            
+            // 更新视觉状态
+            const buttons = document.querySelectorAll('.option-button');
+            buttons.forEach((button, index) => {
+                const radio = button.querySelector('.option-radio');
+                const dot = button.querySelector('.radio-dot');
+                
+                if (index === answerIndex) {
+                    button.classList.remove('bg-gray-50', 'border-transparent');
+                    button.classList.add('bg-blue-50', 'border-blue-300');
+                    radio.classList.remove('border-gray-300');
+                    radio.classList.add('border-blue-500', 'bg-blue-500');
+                    dot.style.display = 'block';
+                } else {
+                    button.classList.remove('bg-blue-50', 'border-blue-300');
+                    button.classList.add('bg-gray-50', 'border-transparent');
+                    radio.classList.remove('border-blue-500', 'bg-blue-500');
+                    radio.classList.add('border-gray-300');
+                    dot.style.display = 'none';
+                }
+            });
+
+            // 自动进入下一题
+            setTimeout(() => {
+                nextQuestion();
+            }, 150);
+        }
+
+        // 下一题
+        function nextQuestion() {
+            if (selectedAnswer === null) return;
+
+            answers.push(selectedAnswer);
+            selectedAnswer = null;
+            currentQuestionIndex++;
+            
+            // 保存测试进度
+            Storage.set('test_progress', {
+                currentQuestionIndex: currentQuestionIndex,
+                answers: answers,
+                timestamp: new Date().getTime()
+            });
+            
+            showQuestion();
+        }
+
+        // 上一题
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                answers.pop();
+                showQuestion();
+            }
+        }
+
+        // 显示完成页面
+        function showCompletion() {
+            // 保存测试数据到localStorage，与generating.html保持一致
+            Storage.set('test_answers', answers);
+            Storage.set('test_completed', true);
+            Storage.set('test_timestamp', new Date().getTime());
+            
+            console.log('测试完成，已保存数据:', {
+                answers: answers,
+                completed: true,
+                timestamp: new Date().getTime()
+            });
+            
+            document.getElementById('question-section').style.display = 'none';
+            document.getElementById('completion').style.display = 'block';
+            
+            // 模拟分析过程
+            setTimeout(() => {
+                goToResult();
+            }, 3000);
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('测试页面已加载');
+        });
+    </script>
+</body>
+</html>

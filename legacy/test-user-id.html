@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户ID持久化测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .error {
+            color: #dc3545;
+        }
+        .success {
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>用户ID持久化测试</h1>
+        
+        <div class="test-section">
+            <h3>1. 生成用户ID</h3>
+            <button onclick="generateUserId()">生成新用户ID</button>
+            <button onclick="getStoredUserId()">获取存储的用户ID</button>
+            <button onclick="clearUserId()">清除用户ID</button>
+            <div id="userIdResult" class="result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>2. 模拟页面刷新</h3>
+            <button onclick="simulatePageReload()">模拟页面刷新</button>
+            <div id="reloadResult" class="result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>3. 测试localStorage持久化</h3>
+            <button onclick="testLocalStorage()">测试localStorage</button>
+            <div id="storageResult" class="result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>4. 当前状态</h3>
+            <button onclick="showCurrentState()">显示当前状态</button>
+            <div id="currentState" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟generateUserId函数
+        function generateUserId() {
+            const timestamp = Date.now();
+            const randomStr = Math.random().toString(36).substr(2, 9);
+            const userId = `user_${timestamp}_${randomStr}`;
+            
+            // 保存到localStorage
+            localStorage.setItem('mbti_user_id', userId);
+            
+            document.getElementById('userIdResult').innerHTML = 
+                `<span class="success">✅ 生成新用户ID: ${userId}</span>`;
+        }
+        
+        // 获取存储的用户ID
+        function getStoredUserId() {
+            const storedUserId = localStorage.getItem('mbti_user_id');
+            if (storedUserId) {
+                document.getElementById('userIdResult').innerHTML = 
+                    `<span class="success">✅ 存储的用户ID: ${storedUserId}</span>`;
+            } else {
+                document.getElementById('userIdResult').innerHTML = 
+                    `<span class="error">❌ 没有找到存储的用户ID</span>`;
+            }
+        }
+        
+        // 清除用户ID
+        function clearUserId() {
+            localStorage.removeItem('mbti_user_id');
+            document.getElementById('userIdResult').innerHTML = 
+                `<span class="success">✅ 用户ID已清除</span>`;
+        }
+        
+        // 模拟页面刷新
+        function simulatePageReload() {
+            const storedUserId = localStorage.getItem('mbti_user_id');
+            if (storedUserId) {
+                document.getElementById('reloadResult').innerHTML = 
+                    `<span class="success">✅ 页面刷新后，用户ID仍然存在: ${storedUserId}</span>`;
+            } else {
+                document.getElementById('reloadResult').innerHTML = 
+                    `<span class="error">❌ 页面刷新后，用户ID丢失</span>`;
+            }
+        }
+        
+        // 测试localStorage
+        function testLocalStorage() {
+            try {
+                const testKey = 'test_key';
+                const testValue = 'test_value';
+                
+                localStorage.setItem(testKey, testValue);
+                const retrievedValue = localStorage.getItem(testKey);
+                
+                if (retrievedValue === testValue) {
+                    localStorage.removeItem(testKey);
+                    document.getElementById('storageResult').innerHTML = 
+                        `<span class="success">✅ localStorage工作正常</span>`;
+                } else {
+                    document.getElementById('storageResult').innerHTML = 
+                        `<span class="error">❌ localStorage工作异常</span>`;
+                }
+            } catch (error) {
+                document.getElementById('storageResult').innerHTML = 
+                    `<span class="error">❌ localStorage错误: ${error.message}</span>`;
+            }
+        }
+        
+        // 显示当前状态
+        function showCurrentState() {
+            const storedUserId = localStorage.getItem('mbti_user_id');
+            const currentTime = new Date().toLocaleString();
+            
+            let stateHtml = `<strong>当前时间:</strong> ${currentTime}<br>`;
+            stateHtml += `<strong>localStorage中的用户ID:</strong> ${storedUserId || '无'}<br>`;
+            stateHtml += `<strong>localStorage总项目数:</strong> ${localStorage.length}<br>`;
+            
+            if (storedUserId) {
+                // 解析用户ID中的时间戳
+                const match = storedUserId.match(/user_(\d+)_/);
+                if (match) {
+                    const timestamp = parseInt(match[1]);
+                    const createdTime = new Date(timestamp).toLocaleString();
+                    stateHtml += `<strong>用户ID创建时间:</strong> ${createdTime}<br>`;
+                    
+                    const ageInMinutes = Math.floor((Date.now() - timestamp) / (1000 * 60));
+                    stateHtml += `<strong>用户ID年龄:</strong> ${ageInMinutes} 分钟<br>`;
+                }
+            }
+            
+            document.getElementById('currentState').innerHTML = stateHtml;
+        }
+        
+        // 页面加载时自动显示当前状态
+        window.onload = function() {
+            showCurrentState();
+        };
+    </script>
+</body>
+</html>

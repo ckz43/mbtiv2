@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>报告生成中 - MBTI人格测试</title>
+    
+    <!-- 引入共享资源 -->
+    <link rel="stylesheet" href="styles.css">
+    <script src="utils.js"></script>
+    <script src="icons.js"></script>
+    <script src="animations.js"></script>
+</head>
+<body>
+    <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/50">
+        <!-- 顶部标题区域 -->
+        <header class="text-center pt-16 pb-8">
+            <div class="container">
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">你的专属人格报告 正在生成中</h1>
+                <p class="text-gray-600 text-lg">基于科学的心理学理论，为您量身定制专业分析</p>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="container px-4 sm:px-6">
+            <div class="max-w-2xl mx-auto">
+                <!-- 中心加载图标 -->
+                <div class="flex flex-col items-center mb-12">
+                    <div class="relative">
+                        <!-- MBTI圆环图标 -->
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 relative">
+                            <!-- 外圆环 -->
+                            <div class="absolute inset-0 rounded-full border-4 border-gray-200"></div>
+                            <!-- 动态进度圆环 -->
+                            <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-primary-500 animate-spin"></div>
+                            <!-- 内部MBTI标识 -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="text-primary-600 font-bold text-lg sm:text-xl">MBTI</div>
+                                    <div class="text-xs text-gray-500 mt-1" id="overall-progress">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 脉冲效果 -->
+                        <div class="absolute inset-0 rounded-full border-2 border-primary-300 animate-pulse opacity-30"></div>
+                    </div>
+                </div>
+
+                <!-- 三个分析板块 -->
+                <div class="space-y-6">
+                    <!-- 人格分析板块 -->
+                    <div id="section-0" class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden transition-all duration-500">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">人格分析</h3>
+                                        <p class="text-sm text-gray-500">深度解析人格信息：内外向、直觉、情感...</p>
+                                    </div>
+                                </div>
+                                <div class="text-sm font-medium text-gray-400" id="section-0-status">等待中</div>
+                            </div>
+                            
+                            <!-- 人格分析子项目 -->
+                            <div class="space-y-3">
+                                <div class="space-y-2" data-item="0">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-700">荣格维分析你的天赋能力、行为风格...</span>
+                                        <span class="text-xs text-gray-400" data-status>等待中</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-700 bg-gray-300" data-progress-bar style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2" data-item="1">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-700">正在分析你的性格优势，定制成长建议...</span>
+                                        <span class="text-xs text-gray-400" data-status>等待中</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-700 bg-gray-300" data-progress-bar style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2" data-item="2">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-700">正在全方位评估你的MBTI人格类型...</span>
+                                        <span class="text-xs text-gray-400" data-status>等待中</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-700 bg-gray-300" data-progress-bar style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 情感分析板块 -->
+                    <div id="section-1" class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden transition-all duration-500">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-purple-600 flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">情感分析</h3>
+                                        <p class="text-sm text-gray-500">正在分析你的情感特质和恋爱基因</p>
+                                    </div>
+                                </div>
+                                <div class="text-sm font-medium text-gray-400" id="section-1-status">等待中</div>
+                            </div>
+                            
+                            <!-- 情感分析子项目 -->
+                            <div class="space-y-3">
+                                <div class="space-y-2" data-item="0">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-700">正在分析你的情感特质和恋爱基因</span>
+                                        <span class="text-xs text-gray-400" data-status>等待中</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-700 bg-gray-300" data-progress-bar style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2" data-item="1">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-700">正在匹配你的天选爱情人格类型</span>
+                                        <span class="text-xs text-gray-400" data-status>等待中</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-700 bg-gray-300" data-progress-bar style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2" data-item="2">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-700">正在根据人格类型分析情感走向</span>
+                                        <span class="text-xs text-gray-400" data-status>等待中</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-700 bg-gray-300" data-progress-bar style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2" data-item="3">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-700">正在生成你的专属情感综合报告</span>
+                                        <span class="text-xs text-gray-400" data-status>等待中</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-700 bg-gray-300" data-progress-bar style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 职业性格板块 -->
+                    <div id="section-2" class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden transition-all duration-500">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                                            <path d="M2 13.692V16a2 2 0 002 2h12a2 2 0 002-2v-2.308A24.974 24.974 0 0110 15c-2.796 0-5.487-.46-8-1.308z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">职业性格</h3>
+                                        <p class="text-sm text-gray-500">正在深度解析你的职场人格优势</p>
+                                    </div>
+                                </div>
+                                <div class="text-sm font-medium text-gray-400" id="section-2-status">等待中</div>
+                            </div>
+                            
+                            <!-- 职业性格子项目 -->
+                            <div class="space-y-3">
+                                <div class="space-y-2" data-item="0">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-700">正在深度解析你的职场人格优势</span>
+                                        <span class="text-xs text-gray-400" data-status>等待中</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-700 bg-gray-300" data-progress-bar style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2" data-item="1">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-700">正在分析你的性格与人际关系</span>
+                                        <span class="text-xs text-gray-400" data-status>等待中</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-700 bg-gray-300" data-progress-bar style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2" data-item="2">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-700">正在生成与你天赋匹配的职业</span>
+                                        <span class="text-xs text-gray-400" data-status>等待中</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-700 bg-gray-300" data-progress-bar style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2" data-item="3">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-700">正在生成你专属的深度职业报告</span>
+                                        <span class="text-xs text-gray-400" data-status>等待中</span>
+                                    </div>
+                                    <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-700 bg-gray-300" data-progress-bar style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 生成进度控制脚本 -->
+    <script>
+        // 状态管理
+        let currentSection = 0;
+        let currentItemIndex = 0;
+        let currentItemProgress = 0;
+        let isGenerating = false;
+
+        // 三个板块的配置
+        const sections = [
+            { 
+                id: 'section-0', 
+                items: 3,
+                name: '人格分析'
+            },
+            { 
+                id: 'section-1', 
+                items: 4,
+                name: '情感分析'
+            },
+            { 
+                id: 'section-2', 
+                items: 4,
+                name: '职业性格'
+            }
+        ];
+
+        // 计算总进度
+        function calculateOverallProgress() {
+            const totalItems = sections.reduce((sum, section) => sum + section.items, 0);
+            let completedItems = 0;
+            
+            // 已完成的板块
+            for (let i = 0; i < currentSection; i++) {
+                completedItems += sections[i].items;
+            }
+            
+            // 当前板块已完成的项目
+            completedItems += currentItemIndex;
+            
+            // 当前项目的进度
+            if (currentSection < sections.length) {
+                completedItems += currentItemProgress / 100;
+            }
+            
+            return Math.min((completedItems / totalItems) * 100, 100);
+        }
+
+        // 更新整体进度显示
+        function updateOverallProgress() {
+            const progress = calculateOverallProgress();
+            document.getElementById('overall-progress').textContent = Math.round(progress) + '%';
+        }
+
+        // 更新板块状态
+        function updateSectionStatus(sectionIndex, status) {
+            const statusElement = document.getElementById(`section-${sectionIndex}-status`);
+            const sectionElement = document.getElementById(`section-${sectionIndex}`);
+            
+            switch (status) {
+                case 'analyzing':
+                    statusElement.textContent = '分析中...';
+                    statusElement.className = 'text-sm font-medium text-primary-600';
+                    sectionElement.classList.add('ring-2', 'ring-primary-200', 'shadow-primary');
+                    break;
+                case 'completed':
+                    statusElement.textContent = '已完成';
+                    statusElement.className = 'text-sm font-medium text-green-600';
+                    sectionElement.classList.remove('ring-2', 'ring-primary-200', 'shadow-primary');
+                    break;
+                default: // waiting
+                    statusElement.textContent = '等待中';
+                    statusElement.className = 'text-sm font-medium text-gray-400';
+                    sectionElement.classList.remove('ring-2', 'ring-primary-200', 'shadow-primary');
+            }
+        }
+
+        // 更新项目状态
+        function updateItemStatus(sectionIndex, itemIndex, status, progress = 0) {
+            const section = document.getElementById(`section-${sectionIndex}`);
+            const item = section.querySelectorAll('[data-item]')[itemIndex];
+            const statusElement = item.querySelector('[data-status]');
+            const progressBar = item.querySelector('[data-progress-bar]');
+            
+            switch (status) {
+                case 'analyzing':
+                    statusElement.textContent = '分析中...';
+                    statusElement.className = 'text-xs text-primary-600';
+                    progressBar.className = 'h-full rounded-full transition-all duration-700 bg-gradient-to-r from-primary-500 to-primary-600';
+                    progressBar.style.width = progress + '%';
+                    break;
+                case 'completed':
+                    statusElement.textContent = '已完成';
+                    statusElement.className = 'text-xs text-green-600';
+                    progressBar.className = 'h-full rounded-full transition-all duration-700 bg-gradient-to-r from-green-500 to-green-600';
+                    progressBar.style.width = '100%';
+                    break;
+                default: // waiting
+                    statusElement.textContent = '等待中';
+                    statusElement.className = 'text-xs text-gray-400';
+                    progressBar.className = 'h-full rounded-full transition-all duration-700 bg-gray-300';
+                    progressBar.style.width = '0%';
+            }
+        }
+
+        // 运行单个项目
+        async function runItem(sectionIndex, itemIndex) {
+            currentSection = sectionIndex;
+            currentItemIndex = itemIndex;
+            currentItemProgress = 0;
+            
+            // 更新状态
+            updateSectionStatus(sectionIndex, 'analyzing');
+            updateItemStatus(sectionIndex, itemIndex, 'analyzing', 0);
+            
+            // 模拟进度动画 - 增加时间让用户感受到分析过程
+            const duration = 2500; // 2.5秒，更真实的分析体验
+            const interval = 50;
+            const steps = duration / interval;
+            
+            for (let step = 0; step <= steps; step++) {
+                currentItemProgress = (step / steps) * 100;
+                updateItemStatus(sectionIndex, itemIndex, 'analyzing', currentItemProgress);
+                updateOverallProgress();
+                
+                if (step < steps) {
+                    await new Promise(resolve => setTimeout(resolve, interval));
+                }
+            }
+            
+            // 标记项目完成，让用户看到完成状态
+            updateItemStatus(sectionIndex, itemIndex, 'completed');
+            await new Promise(resolve => setTimeout(resolve, 800));
+        }
+
+        // 运行整个板块
+        async function runSection(sectionIndex) {
+            for (let i = 0; i < sections[sectionIndex].items; i++) {
+                await runItem(sectionIndex, i);
+            }
+            
+            // 标记板块完成，展示完成状态
+            updateSectionStatus(sectionIndex, 'completed');
+            await new Promise(resolve => setTimeout(resolve, 1200));
+        }
+
+        // 开始生成流程
+        async function startGeneration() {
+            if (isGenerating) return;
+            isGenerating = true;
+            
+            console.log('🚀 开始生成人格报告...');
+            
+            try {
+                // 依次运行三个板块
+                for (let sectionIndex = 0; sectionIndex < sections.length; sectionIndex++) {
+                    console.log(`📊 开始分析: ${sections[sectionIndex].name}`);
+                    await runSection(sectionIndex);
+                }
+                
+                // 所有分析完成
+                currentSection = sections.length;
+                updateOverallProgress();
+                
+                console.log('✅ 报告生成完成！');
+                
+                // 显示完成状态2秒后跳转，让用户感受成就感
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // 跳转到结果页
+                window.location.href = 'result.html';
+                
+            } catch (error) {
+                console.error('❌ 生成报告时出错:', error);
+                // 出错时也跳转到结果页
+                setTimeout(() => {
+                    window.location.href = 'result.html';
+                }, 1000);
+            }
+        }
+
+        // 检查是否完成了测试
+        function checkTestCompletion() {
+            const testAnswers = Storage.get('test_answers');
+            const testCompleted = Storage.get('test_completed');
+            
+            if (!testAnswers || !testCompleted) {
+                console.log('⚠️ 未完成测试，返回首页');
+                window.location.href = 'index.html';
+                return false;
+            }
+            
+            return true;
+        }
+
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📄 生成页面加载完成');
+            
+            // 检查测试完成状态
+            if (!checkTestCompletion()) {
+                return;
+            }
+            
+            // 保存访问记录
+            Storage.set('generating_visit_time', Date.now());
+            
+            // 延迟500ms开始生成流程，让用户看到初始状态
+            setTimeout(() => {
+                startGeneration();
+            }, 500);
+        });
+
+        // 错误处理
+        window.addEventListener('error', function(e) {
+            console.error('页面错误:', e.error);
+            // 发生错误时跳转到结果页
+            setTimeout(() => {
+                window.location.href = 'result.html';
+            }, 1000);
+        });
+
+        // 页面离开前保存状态
+        window.addEventListener('beforeunload', function() {
+            Storage.set('generating_progress', {
+                currentSection,
+                currentItemIndex,
+                currentItemProgress,
+                timestamp: Date.now()
+            });
+        });
+    </script>
+</body>
+</html>
